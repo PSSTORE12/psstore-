@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>PS STORE | فروشگاه پلی‌استیشن</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#07152f;--panel:#0d2042;--panel2:#102951;--blue:#2788ff;--cyan:#55d9ff;--text:#f4f8ff;--muted:#a9bad5;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,#123b70 0,transparent 32%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif}
+    a{color:inherit;text-decoration:none} button,input{font:inherit}
+    .wrap{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(5,16,36,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:25px;font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}
+    .links{display:flex;gap:24px;color:var(--muted);font-size:14px}.links a:hover{color:white}
+    .cart-btn,.primary{border:0;border-radius:13px;background:linear-gradient(120deg,var(--blue),#4a62ff);color:white;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #1769db35}
+    .hero{padding:58px 0 42px}.hero-box{border:1px solid #5abaff35;border-radius:28px;padding:48px;min-height:300px;background:linear-gradient(110deg,rgba(8,24,51,.96),rgba(17,70,130,.75)),radial-gradient(circle at 15% 50%,#257fff 0,transparent 35%);position:relative;overflow:hidden}
+    .hero-box:after{content:"PS5";position:absolute;left:25px;bottom:-45px;font-size:190px;font-weight:900;color:#ffffff0b;direction:ltr}
+    .tag{display:inline-block;background:#2788ff25;border:1px solid #55baff55;color:#8de3ff;padding:6px 13px;border-radius:30px;font-size:13px}
+    h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:16px 0 10px;max-width:650px}
+    .hero p{color:#c4d5ef;max-width:560px;line-height:2;margin:0 0 24px}
+    .section{padding:26px 0 38px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+    h2{font-size:24px;margin:0}.section-head small{color:var(--muted)}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .search{flex:1;min-width:210px;background:#0d2042;border:1px solid var(--line);border-radius:13px;padding:12px 15px;color:white;outline:none}
+    .filter{background:#0d2042;border:1px solid var(--line);color:#dceaff;padding:10px 15px;border-radius:12px;cursor:pointer}
+    .filter.active{background:#1b65bd;border-color:#56b5ff}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .card{background:linear-gradient(160deg,#122b53,#0b1c39);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s}
+    .card:hover{transform:translateY(-5px);border-color:#4caeff88}
+    .cover{height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(circle at 50% 30%,#348dff88,transparent 55%),linear-gradient(135deg,#142c53,#07152f);font-size:25px;font-weight:900;letter-spacing:.5px}
+    .cover span{display:block;font-size:11px;color:#b9d8ff;letter-spacing:3px;margin-top:8px}
+    .card-body{padding:15px}.card h3{margin:0 0 7px;font-size:16px}.desc{color:var(--muted);font-size:12px;min-height:36px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.price{font-weight:800;color:#8be7ff;font-size:14px}
+    .add{width:100%;border:1px solid #368dff77;background:#1764b8;color:white;border-radius:11px;padding:10px;cursor:pointer;font-weight:700}
+    .add:hover{background:#287fe0}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+    .info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info article{background:#0d2042;border:1px solid var(--line);padding:19px;border-radius:16px}.info b{display:block;margin-bottom:6px}.info p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+    .modal{display:none;position:fixed;inset:0;background:#020817cc;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}
+    .modal-box{width:min(520px,100%);background:#0d2042;border:1px solid #5abaff55;border-radius:20px;padding:22px;max-height:85vh;overflow:auto}
+    .modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:25px;cursor:pointer}
+    .cart-list{padding:0;list-style:none}.cart-list li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .remove{background:none;border:0;color:#ff9b9b;cursor:pointer}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.hero-box{padding:32px 24px}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:120px;font-size:19px}.card-body{padding:11px}.card h3{font-size:14px}.hero{padding-top:25px}.hero-box{padding:27px 19px}.info{grid-template-columns:1fr}.brand{font-size:21px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">PS <span>STORE</span></a>
+  <nav class="links"><a href="#games">بازی‌ها</a><a href="#subscriptions">اشتراک‌ها</a><a href="#about">درباره ما</a></nav>
+  <button class="cart-btn" onclick="openCart()">🛒 سبد خرید <b id="cartCount">۰</b></button>
+</div></header>
+<main class="wrap">
+  <section class="hero"><div class="hero-box">
+    <span class="tag">فروشگاه تخصصی پلی‌استیشن</span>
+    <h1>دنیای بازی‌ها،<br>فقط با چند کلیک!</h1>
+    <p>بازی‌ها و اشتراک‌های پلی‌استیشن را در یک‌جا ببین. محصول موردنظرت را به سبد خرید اضافه کن و برای هماهنگی سفارش پیام بده.</p>
+    <a class="primary" href="#games">مشاهده محصولات</a>
+  </div></section>
+
+  <section class="section" id="games">
+    <div class="section-head"><h2>🎮 بازی‌های محبوب</h2><small>محصول موردنظرت رو پیدا کن</small></div>
+    <div class="tools">
+      <input class="search" id="search" placeholder="جست‌وجوی نام بازی..." oninput="renderProducts()">
+      <button class="filter active" data-filter="all" onclick="setFilter('all',this)">همه</button>
+      <button class="filter" data-filter="PS5" onclick="setFilter('PS5',this)">PS5</button>
+      <button class="filter" data-filter="PS4" onclick="setFilter('PS4',this)">PS4</button>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+  </section>
+
+  <section class="section" id="subscriptions">
+    <div class="section-head"><h2>⭐ اشتراک‌ها</h2><small>برای تجربه بهتر بازی</small></div>
+    <div class="grid" id="subGrid"></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head"><h2>چرا PS STORE؟</h2></div>
+    <div class="info">
+      <article><b>🎯 انتخاب راحت</b><p>محصولات را دسته‌بندی‌شده ببین و سریع جست‌وجو کن.</p></article>
+      <article><b>💬 هماهنگی سفارش</b><p>پس از انتخاب محصولات، برای استعلام قیمت و هماهنگی سفارش پیام بده.</p></article>
+      <article><b>🛡️ شفافیت خرید</b><p>قبل از پرداخت، قیمت و شرایط محصول را با پشتیبانی بررسی کن.</p></article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 PS STORE — فروشگاه بازی و خدمات پلی‌استیشن</div></footer>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal-box">
+  <div class="modal-head"><h2>🛒 سبد خرید</h2><button class="close" onclick="closeCart()">×</button></div>
+  <ul class="cart-list" id="cartList"></ul>
+  <p class="muted" id="cartEmpty">سبد خریدت هنوز خالیه.</p>
+  <p class="muted">قیمت نهایی و موجودی محصولات باید قبل از خرید با پشتیبانی هماهنگ شود.</p>
+  <button class="primary" style="width:100%" onclick="sendOrder()">ادامه و هماهنگی سفارش در ایتا</button>
+</div></div>
+
+<script>
+const products = [
+ {id:1,name:"GTA V",platform:"PS5",type:"game",desc:"نسخه پلی‌استیشن ۵",art:"GRAND THEFT AUTO V"},
+ {id:2,name:"EA SPORTS FC 27",platform:"PS5",type:"game",desc:"فوتبال برای نسل جدید",art:"EA SPORTS FC 27"},
+ {id:3,name:"Red Dead Redemption 2",platform:"PS4",type:"game",desc:"ماجراجویی در غرب وحشی",art:"RED DEAD REDEMPTION 2"},
+ {id:4,name:"Minecraft",platform:"PS4",type:"game",desc:"جهانی برای ساختن و ماجراجویی",art:"MINECRAFT"},
+ {id:5,name:"God of War Ragnarök",platform:"PS5",type:"game",desc:"ماجراجویی حماسی",art:"GOD OF WAR"},
+ {id:6,name:"The Last of Us Part I",platform:"PS5",type:"game",desc:"داستانی فراموش‌نشدنی",art:"THE LAST OF US"},
+ {id:7,name:"Spider-Man 2",platform:"PS5",type:"game",desc:"ماجراجویی ابرقهرمانی",art:"MARVEL SPIDER-MAN 2"},
+ {id:8,name:"Gran Turismo 7",platform:"PS4",type:"game",desc:"تجربه رانندگی",art:"GRAN TURISMO 7"},
+ {id:9,name:"PlayStation Plus",platform:"اشتراک",type:"sub",desc:"اشتراک پلی‌استیشن پلاس",art:"PLAYSTATION PLUS"},
+ {id:10,name:"EA Play",platform:"اشتراک",type:"sub",desc:"دسترسی به مجموعه بازی‌های EA",art:"EA PLAY"},
+ {id:11,name:"Ubisoft+",platform:"اشتراک",type:"sub",desc:"اشتراک بازی‌های یوبیسافت",art:"UBISOFT PLUS"}
+];
+let cart=[];let currentFilter="all";
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function card(p){return `<article class="card"><div class="cover">${p.art}<span>${p.platform.toUpperCase()}</span></div><div class="card-body"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span class="price">استعلام قیمت</span><small>${p.platform}</small></div><button class="add" onclick="addToCart(${p.id})">افزودن به سبد خرید +</button></div></article>`}
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const games=products.filter(p=>p.type==="game"&&(currentFilter==="all"||p.platform===currentFilter)&&p.name.toLowerCase().includes(q));
+ document.getElementById("gameGrid").innerHTML=games.length?games.map(card).join(""):'<div class="empty">محصولی پیدا نشد.</div>';
+ document.getElementById("subGrid").innerHTML=products.filter(p=>p.type==="sub").map(card).join("");
+}
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderProducts()}
+function addToCart(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();alert("به سبد خرید اضافه شد.")}
+function updateCart(){
+ document.getElementById("cartCount").textContent=fa(cart.reduce((s,p)=>s+p.qty,0));
+ document.getElementById("cartList").innerHTML=cart.map(p=>`<li><span>${p.name} × ${fa(p.qty)}</span><button class="remove" onclick="removeItem(${p.id})">حذف</button></li>`).join("");
+ document.getElementById("cartEmpty").style.display=cart.length?"none":"block";
+}
+function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCart()}
+function openCart(){document.getElementById("cartModal").classList.add("show")}
+function closeCart(){document.getElementById("cartModal").classList.remove("show")}
+function sendOrder(){
+ if(!cart.length){alert("سبد خرید خالی است.");return}
+ const lines=cart.map(p=>`- ${p.name} (${p.platform}) × ${p.qty}`).join("\n");
+ const message="سلام، برای سفارش این محصولات راهنمایی می‌خواستم:\n"+lines+"\nلطفاً قیمت و موجودی را اعلام کنید.";
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(()=>alert("متن سفارش کپی شد. حالا در کانال ایتا وارد شو و برای هماهنگی از راه ارتباطی مدیر استفاده کن." )).catch(()=>alert(message))}
+ else{alert(message)}
+ window.open("https://eitaa.com/joinchat/2921138013C3bd4756fd4","_blank");
+}
+renderProducts();updateCart();
+</script>
+</body>
+</html>
