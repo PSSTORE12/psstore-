@@ -272,9 +272,19 @@ function openDetail(name){
  selected=products.find(p=>p.name===name);
  document.getElementById("detail").style.display="block";
  document.getElementById("gameName").innerText=selected.name;
- document.getElementById("console").value=selected.category==="PS5"?"PS5":"PS4";
+
+ const consoleSelect=document.getElementById("console");
+ const ps4Option=consoleSelect.querySelector('option[value="PS4"]');
+
+ if(ps4Option){
+  ps4Option.hidden=(name==="GTA 6");
+ }
+
+ consoleSelect.value=(name==="GTA 6" || selected.category==="PS5")?"PS5":"PS4";
+
  document.getElementById("capacity").value="1";
  document.getElementById("quantity").value=1;
+
  updatePrice();
  document.getElementById("detail").scrollIntoView();
 }
