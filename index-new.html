@@ -207,6 +207,15 @@ const products=[
  icon:"⚔️",
  category:"PS5",
  prices:{}
+{
+  name:"GTA 6",
+  icon:"🚗",
+  category:"PS5",
+  prices:{
+    "PS5-1":2544000,
+    "PS5-2":14044000,
+    "PS5-3":7794000
+  }
 },
 {
  name:"Spider-Man 2",
@@ -262,7 +271,7 @@ function openDetail(name){
  selected=products.find(p=>p.name===name);
  document.getElementById("detail").style.display="block";
  document.getElementById("gameName").innerText=selected.name;
- document.getElementById("console").value="PS4";
+ document.getElementById("console").value=selected.category==="PS5"?"PS5":"PS4";
  document.getElementById("capacity").value="1";
  document.getElementById("quantity").value=1;
  updatePrice();
