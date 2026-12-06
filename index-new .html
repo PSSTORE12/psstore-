@@ -1,0 +1,398 @@
+l<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b20">
+<title>اکانت گیمینگ PS5 و PS4</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b20;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#07132e;padding:18px 12px;
+ border-bottom:2px solid #087bff;
+ position:sticky;top:0;z-index:5;
+}
+.logo{text-align:center;font-size:23px;font-weight:bold;color:#fff}
+.logo span{color:#168bff}
+.search{width:100%;margin-top:15px;padding:13px;
+ border-radius:25px;border:1px solid #168bff;
+ background:#101e3c;color:white;font-size:14px}
+nav{display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin-top:15px}
+nav button,.btn{
+ background:#075bd7;color:white;border:1px solid #168bff;
+ padding:11px 15px;border-radius:12px;cursor:pointer;
+}
+.hero{
+ margin:15px;padding:35px 15px;text-align:center;
+ border:1px solid #087bff;border-radius:20px;
+ background:linear-gradient(130deg,#06163e,#102e75,#050b20);
+ box-shadow:0 0 20px #006aff55;
+}
+.hero h1{font-size:27px;color:#fff}
+.hero p{color:#b9d5ff;line-height:2}
+.title{padding:10px 15px;color:#55aaff}
+.categories{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;padding:10px;
+}
+.category{
+ background:#101e3c;border:1px solid #087bff;
+ padding:17px 5px;text-align:center;border-radius:12px;
+ cursor:pointer;font-size:13px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:12px;
+}
+.card{
+ background:#0d1934;border:1px solid #1769d9;
+ border-radius:14px;overflow:hidden;text-align:center;
+ box-shadow:0 0 12px #006aff22;
+}
+.cover{
+ height:125px;background:linear-gradient(135deg,#102d66,#071126);
+ display:flex;align-items:center;justify-content:center;
+ font-size:42px;
+}
+.card h3{font-size:15px}
+.card p{color:#8ebaff;font-size:12px}
+.price{color:#48a2ff;font-weight:bold;font-size:15px}
+.card button{margin:8px 0 13px}
+.box{
+ margin:15px;padding:16px;background:#0d1934;
+ border:1px solid #1769d9;border-radius:15px;
+}
+select,input{
+ width:100%;padding:12px;margin:8px 0;
+ background:#101e3c;color:white;
+ border:1px solid #287bdf;border-radius:9px;
+}
+footer{text-align:center;padding:25px;color:#a6c5ff}
+a{color:#62aaff}
+#cart{line-height:2}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🎮 اکانت گیمینگ <span>PS5 و PS4</span></div>
+
+<input class="search" id="search"
+placeholder="جستجوی بازی مورد نظر..."
+oninput="render()">
+
+<nav>
+<button onclick="filter('همه')">صفحه اصلی</button>
+<button onclick="filter('PS4')">بازی PS4</button>
+<button onclick="filter('PS5')">بازی PS5</button>
+<button onclick="filter('اشتراک')">اشتراک‌ها</button>
+<button onclick="filter('گیفت کارت')">گیفت کارت</button>
+<button onclick="document.getElementById('cartbox').scrollIntoView()">سبد خرید 🛒</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1>به دنیای بازی خوش آمدید</h1>
+<p>بازی کن، لذت ببر و تجربه‌ای متفاوت داشته باش!</p>
+<button class="btn" onclick="document.getElementById('list').scrollIntoView()">
+مشاهده بازی‌ها
+</button>
+</section>
+
+<h3 class="title">دسته‌بندی محصولات</h3>
+
+<div class="categories">
+<div class="category" onclick="filter('PS5')">🎮<br>بازی PS5</div>
+<div class="category" onclick="filter('PS4')">🎮<br>بازی PS4</div>
+<div class="category" onclick="filter('اشتراک')">👑<br>اشتراک پلاس</div>
+<div class="category" onclick="filter('گیفت کارت')">🎁<br>گیفت کارت</div>
+<div class="category" onclick="filter('همه')">🔥<br>پرفروش‌ها</div>
+<div class="category" onclick="filter('همه')">📦<br>همه محصولات</div>
+</div>
+
+<h3 class="title" id="list">🔥 محصولات فروشگاه</h3>
+
+<div class="products" id="products"></div>
+
+<div class="box" id="detail" style="display:none">
+<h3 id="gameName">انتخاب بازی</h3>
+
+<label>انتخاب کنسول:</label>
+<select id="console" onchange="updatePrice()">
+<option value="PS4">PS4</option>
+<option value="PS5">PS5</option>
+</select>
+
+<label>انتخاب ظرفیت:</label>
+<select id="capacity" onchange="updatePrice()">
+<option value="1">ظرفیت ۱</option>
+<option value="2">ظرفیت ۲</option>
+<option value="3">ظرفیت ۳</option>
+</select>
+
+<label>تعداد:</label>
+<input id="quantity" type="number" value="1" min="1"
+oninput="updatePrice()">
+
+<h3 id="finalPrice">قیمت: استعلام</h3>
+<button class="btn" onclick="addCart()">افزودن به سبد خرید</button>
+<button class="btn" onclick="closeDetail()">بستن</button>
+</div>
+
+<div class="box" id="cartbox">
+<h3>🛒 سبد خرید</h3>
+<div id="cart">سبد خرید شما خالی است.</div>
+<h3 id="total">مجموع: ۰ تومان</h3>
+<button class="btn" onclick="order()">ثبت سفارش</button>
+</div>
+
+<div class="box">
+<h3>پشتیبانی و آموزش</h3>
+<p>📞 پشتیبانی ایتا</p>
+<a href="https://eitaa.com/joinchat/2921138013C3bd4756fd4">
+ارتباط با پشتیبانی
+</a>
+<p>🎬 آموزش‌های اختصاصی در آپارات</p>
+</div>
+
+<footer>
+اکانت گیمینگ PS5 و PS4
+<br><br>
+تمام حقوق محفوظ است.
+</footer>
+
+<script>
+const products=[
+{
+ name:"Minecraft",
+ icon:"⛏️",
+ category:"PS4",
+ image:"images/IMG_9ff5d7c6-e065-4fde-9894-cb96bb526141.jpg",
+ prices:{
+  "PS4-1":244000,
+  "PS5-1":299000
+ }
+},
+{
+ name:"GTA V",
+ icon:"🚗",
+ category:"PS5",
+ image:"250px-Grand_Theft_Auto_V.png",
+ prices:{}
+},
+ {
+ name:"Metro Saga Bundle",
+ icon:"🚇",
+ category:"PS5",
+ image:"images/zt3FcAh6QaR3B5oysX5TWDek.png",
+ prices:{
+  "PS5-1":0,
+  "PS5-2":0,
+  "PS5-3":0
+ }
+},
+ { 
+ name:"FC 27",
+ icon:"⚽",
+ category:"PS5",
+ image:"IMG_5e8bb003-9b09-4116-aa8b-55ef5ea1ec2a.jpg",
+ prices:{}
+},
+{
+ name:"Red Dead Redemption 2",
+ icon:"🤠",
+ category:"PS4",
+ image:"images/IMG_94900c86-b194-4351-98f3-e1294868a6db.jpg",
+ prices:{
+  "PS4-1":0,
+  "PS5-1":0
+ }
+},
+ {
+ name:"GTA 6",
+ icon:"🚗",
+ category:"PS5",
+ image:"images/IMG_6f5a7770-fe91-4ab3-ba7d-125ed8a5990b.png",
+ prices:{
+  "PS5-1":2544000,
+  "PS5-2":14044000,
+  "PS5-3":7794000
+ }
+},
+{
+ name:"God of War",
+ icon:"⚔️",
+ category:"PS5",
+ image:"images/IMG_60d5583c-77d3-4506-8c44-aefd7100da1f.jpg",
+ prices:{
+  "PS5-1":0,
+  "PS5-2":0,
+  "PS5-3":0
+ }
+},
+ {
+ name:"Spider-Man 2",
+ icon:"🕷️",
+ category:"PS5",
+ image:"images/IMG_570b21be-541c-4dbe-b3e1-6f3162139525.jpg",
+ prices:{
+  "PS5-1":0,
+  "PS5-2":0,
+  "PS5-3":0
+ }
+},
+];
+let selected=null;
+let cart=[];
+let currentFilter="همه";
+
+function money(n){
+ return n.toLocaleString("fa-IR")+" تومان";
+}
+
+function render(){
+ const area=document.getElementById("products");
+ const search=document.getElementById("search").value.toLowerCase();
+ area.innerHTML="";
+
+ products.filter(p=>{
+  const matchFilter=currentFilter==="همه" ||
+  p.category===currentFilter;
+  return matchFilter && p.name.toLowerCase().includes(search);
+ }).forEach((p)=>{
+  let price=p.prices["PS4-1"];
+  area.innerHTML+=`
+  
+  <div class="cover">
+  ${p.image ? '<img src="' + p.image + '" alt="' + p.name + '" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">' : p.icon}
+</div>
+   <h3>${p.name}</h3>
+   <p>بازی PS4 و PS5</p>
+   <div class="price">
+   ${price?money(price):"استعلام قیمت"}
+   </div>
+   <p>قیمت PS4 ظرفیت ۱</p>
+   <button class="btn" onclick="openDetail('${p.name}')">
+   انتخاب و خرید
+   </button>
+  </div>`;
+ });
+}
+
+function filter(f){
+ currentFilter=f;
+ render();
+ document.getElementById("list").scrollIntoView();
+}
+
+function openDetail(name){
+ selected=products.find(p=>p.name===name);
+ document.getElementById("detail").style.display="block";
+ document.getElementById("gameName").innerText=selected.name;
+
+ const consoleSelect=document.getElementById("console");
+ const ps4Option=consoleSelect.querySelector('option[value="PS4"]');
+
+ if(ps4Option){
+  ps4Option.hidden=(name==="GTA 6");
+ }
+
+ consoleSelect.value=(name==="GTA 6" || selected.category==="PS5")?"PS5":"PS4";
+
+ document.getElementById("capacity").value="1";
+ document.getElementById("quantity").value=1;
+
+ updatePrice();
+ document.getElementById("detail").scrollIntoView();
+}
+
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
+}
+
+function updatePrice(){
+ if(!selected)return;
+ const key=document.getElementById("console").value+"-"+
+ document.getElementById("capacity").value;
+ const price=selected.prices[key];
+ document.getElementById("finalPrice").innerText=
+ price? "قیمت: "+money(price*Number(document.getElementById("quantity").value)):
+ "قیمت این گزینه هنوز ثبت نشده است.";
+}
+
+function addCart(){
+ if(!selected)return;
+ const consoleName=document.getElementById("console").value;
+ const capacity=document.getElementById("capacity").value;
+ const key=consoleName+"-"+capacity;
+ const price=selected.prices[key];
+ const quantity=Math.max(1,Number(document.getElementById("quantity").value));
+
+ if(!price){
+  alert("قیمت این گزینه هنوز ثبت نشده است.");
+  return;
+ }
+
+ cart.push({
+  name:selected.name,
+  consoleName,
+  capacity,
+  price,
+  quantity
+ });
+
+ showCart();
+ closeDetail();
+}
+
+function showCart(){
+ let html="";
+ let total=0;
+ cart.forEach((item,i)=>{
+  total+=item.price*item.quantity;
+  html+=`
+  <p>${item.name} | ${item.consoleName}
+  ظرفیت ${item.capacity} | ${item.quantity} عدد
+  <br>${money(item.price*item.quantity)}
+  <button onclick="removeItem(${i})">حذف</button></p>`;
+ });
+ document.getElementById("cart").innerHTML=
+ html||"سبد خرید شما خالی است.";
+ document.getElementById("total").innerText=
+ "مجموع: "+money(total);
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ showCart();
+}
+
+function order(){
+ if(!cart.length){
+  alert("سبد خرید خالی است.");
+  return;
+ }
+
+ let message="سفارش جدید اکانت گیمینگ PS5 و PS4%0A";
+ cart.forEach(item=>{
+  message+=`${item.name} - ${item.consoleName} - ظرفیت ${item.capacity} - تعداد ${item.quantity} - ${money(item.price*item.quantity)}%0A`;
+ });
+
+ message+="%0A"+document.getElementById("total").innerText;
+ const url="https://eitaa.com/joinchat/2921138013C3bd4756fd4";
+ window.open(url,"_blank");
+ alert("متن سفارش را کپی کن و برای پشتیبانی ایتا بفرست.");
+}
+
+render();
+</script>
+
+</body>
+</html>
