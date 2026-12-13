@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>اکانت گیمینگ | فروشگاه بازی و اکانت پلی‌استیشن</title>
+<style>
+:root{--bg:#0b1220;--panel:#121f32;--panel2:#172941;--blue:#27b9f4;--cyan:#83e5ff;--text:#f4f8ff;--muted:#a9bad0;--line:#294765}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#101d31 0,#0b1220 440px,#080e18 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b1220ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:24px;font-weight:900;color:var(--cyan);white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:5px}
+nav{display:flex;gap:22px;color:#dbe8f6;font-size:14px}nav a:hover{color:var(--cyan)}
+.hero{padding:48px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero-copy,.hero-box{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#172b44,#0e1929);padding:30px;box-shadow:0 18px 55px #0003}
+.badge{display:inline-block;border:1px solid #2877a0;color:var(--cyan);border-radius:30px;padding:8px 13px;font-size:12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.5;margin:15px 0}.hero p{color:var(--muted);line-height:2}
+.btn{display:inline-block;background:linear-gradient(100deg,#168ee9,#42d4ff);color:#061321;border:0;border-radius:12px;padding:13px 20px;font-weight:bold;cursor:pointer;margin-top:12px}
+.hero-box{text-align:center}.pad{font-size:76px}.hero-box strong{display:block;color:var(--cyan);font-size:23px;margin:12px 0}.hero-box span{color:var(--muted)}
+section{padding:32px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:26px}.section-head p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 22px}.filter{border:1px solid var(--line);background:#111e30;color:#dcecff;padding:9px 15px;border-radius:24px;cursor:pointer}.filter.active,.filter:hover{background:#147fb2;border-color:#42cfff;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{overflow:hidden;background:linear-gradient(160deg,#17283e,#101a2b);border:1px solid var(--line);border-radius:17px;display:flex;flex-direction:column;min-width:0;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#3baee0}
+.photo{aspect-ratio:1/1;background:#0a1422;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo .fallback{font-size:54px;color:#7adfff}
+.info{padding:14px;display:flex;flex-direction:column;flex:1}.category{color:var(--cyan);font-size:11px}.info h3{font-size:14px;line-height:1.8;min-height:52px;margin:8px 0}.price{font-size:17px;font-weight:bold;color:#fff;margin:7px 0 12px}.price small{font-size:11px;color:var(--muted);font-weight:400}.unavailable{color:#ffb4b4;background:#572b37;border:1px solid #8e4654;border-radius:9px;text-align:center;padding:9px;margin:7px 0 12px;font-size:13px}.order{display:block;text-align:center;margin-top:auto;background:#173c58;border:1px solid #287eaa;color:#a8eaff;padding:10px;border-radius:10px;font-size:13px}.order:hover{background:#17658f;color:white}
+.notice{background:#111e30;border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--muted);line-height:2}.payment strong{color:var(--cyan)}.card-number{direction:ltr;display:inline-block;letter-spacing:2px;color:#fff;background:#0a1422;border:1px dashed #52718d;border-radius:8px;padding:5px 12px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;line-height:2;margin-top:30px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.head{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.brand{font-size:20px}nav{width:100%;overflow:auto;gap:17px;padding-bottom:7px;white-space:nowrap}.hero{grid-template-columns:1fr;padding-top:25px}.hero-copy,.hero-box{padding:23px}.hero-box{padding:18px}.pad{font-size:58px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#home">🎮 اکانت گیمینگ<small>فروشگاه بازی و خدمات پلی‌استیشن</small></a>
+<nav><a href="#home">خانه</a><a href="#products">محصولات</a><a href="#payment">اطلاعات پرداخت</a><a href="#contact">پشتیبانی</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="home">
+<div class="hero-copy"><span class="badge">فروشگاه تخصصی PS4 و PS5</span>
+<h1>دنیای بازی‌ها،<br><span style="color:var(--cyan)">یک انتخاب تا شروع هیجان!</span></h1>
+<p>بازی‌ها، اکانت‌ها و اشتراک‌های پلی‌استیشن را بررسی کن. محصول موردنظرت را انتخاب کن و برای ثبت سفارش با پشتیبانی در ارتباط باش.</p>
+<a class="btn" href="#products">مشاهده محصولات</a></div>
+<div class="hero-box"><div class="pad">🎮</div><strong>PLAY • GAME • REPEAT</strong><span>PS4&nbsp; | &nbsp;PS5</span></div>
+</section>
+<section id="products">
+<div class="section-head"><div><h2>محصولات فروشگاه</h2><p>قیمت‌ها بر اساس فهرست صفحه مرجع ارسالی و با ۹۵ هزار تومان افزایش تنظیم شده‌اند.</p></div></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="همه">همه محصولات</button><button class="filter" data-filter="بازی">بازی‌ها</button><button class="filter" data-filter="اشتراک">اشتراک‌ها</button><button class="filter" data-filter="اکانت و خدمات">اکانت و خدمات</button></div>
+<div class="grid" id="productGrid"></div>
+</section>
+<section id="payment">
+<div class="section-head"><div><h2>اطلاعات پرداخت</h2><p>قبل از واریز، مبلغ و اطلاعات سفارش را با پشتیبانی هماهنگ کن.</p></div></div>
+<div class="notice payment"><strong>نام گیرنده:</strong> اکانت گیمینگ<br><strong>شماره کارت:</strong> <span class="card-number" id="cardNumber">شماره کارت را در کد سایت وارد کنید</span><br>پس از پرداخت، رسید را برای پشتیبانی ارسال کن.</div>
+</section>
+<section id="contact">
+<div class="section-head"><div><h2>پشتیبانی و ثبت سفارش</h2></div></div>
+<div class="notice">برای استعلام موجودی و ثبت سفارش، نام محصول را برای پشتیبانی ارسال کن.<br><a class="btn" href="https://eitaa.com/joinchat/2921138013C3bd4756fd4" target="_blank" rel="noopener">ثبت سفارش در ایتا</a></div>
+</section>
+</main>
+<footer><div class="wrap">© اکانت گیمینگ — فروشگاه بازی و اکانت پلی‌استیشن<br>قیمت‌ها و موجودی ممکن است تغییر کنند؛ پیش از پرداخت استعلام بگیرید.</div></footer>
+<script>
+// شماره کارت را بین دو کوتیشن وارد کن؛ فقط عددها را بنویس.
+const CARD_NUMBER = "اینجا-شماره-کارت-را-وارد-کن";
+const products = [{"title": "ساخت اکانت پلی استیشن ریجن هند", "image": "https://halagame.ir/wp-content/uploads/2026/05/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA-%D8%B1%DB%8C%D8%AC%D9%86-%D9%87%D9%86%D8%AF-300x300.webp", "price": 244000, "category": "اکانت و خدمات"}, {"title": "ساخت اکانت پلی استیشن ریجن آمریکا", "image": "https://halagame.ir/wp-content/uploads/2026/05/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-300x300.webp", "price": 244000, "category": "اکانت و خدمات"}, {"title": "ساخت اکانت پلی استیشن ریجن ترکیه", "image": "https://halagame.ir/wp-content/uploads/2024/04/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D8%B1%DB%8C%D8%AC%D9%86-%D8%AA%D8%B1%DA%A9%DB%8C%D9%87-300x300.jpg", "price": 244000, "category": "اکانت و خدمات"}, {"title": "ساخت اکانت پلی استیشن ریجن اوکراین", "image": "https://halagame.ir/wp-content/uploads/2024/09/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-%D8%B1%DB%8C%D8%AC%D9%86-%D8%A7%D9%88%DA%A9%D8%B1%D8%A7%DB%8C%D9%86-300x300.jpg", "price": 244000, "category": "اکانت و خدمات"}, {"title": "خرید اشتراک پلاس اسنشیال PS5 و PS4 – قانونی، سریع و ارزان", "image": "https://halagame.ir/wp-content/uploads/2025/02/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%D8%B3%D9%86%D8%B4%DB%8C%D8%A7%D9%84-300x300.webp", "price": 2905000, "category": "اشتراک"}, {"title": "خرید اشتراک پلاس اکسترا PS5 و PS4 – قانونی، سریع و ارزان", "image": "https://halagame.ir/wp-content/uploads/2025/02/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DA%A9%D8%B3%D8%AA%D8%B1%D8%A7-300x300.webp", "price": 4030000, "category": "اشتراک"}, {"title": "خرید اشتراک پلاس دلوکس PS5 و PS4 – قانونی، سریع و ارزان", "image": "https://halagame.ir/wp-content/uploads/2025/02/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AF%D9%84%D9%88%DA%A9%D8%B3-300x300.webp", "price": 4465000, "category": "اشتراک"}, {"title": "خرید اشتراک EA Play برای پلی استیشن", "image": "https://halagame.ir/wp-content/uploads/2023/09/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-EA-PLAY-300x300.webp", "price": 1745000, "category": "اشتراک"}, {"title": "خرید اشتراک Ubisoft+ Classics برای پلی استیشن", "image": "https://halagame.ir/wp-content/uploads/2024/04/Ubisoft-Classics-300x300.jpg", "price": 1250000, "category": "اشتراک"}, {"title": "خرید بازی Phantom Blade Zero برای PS5", "image": "https://halagame.ir/wp-content/uploads/2026/10/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B2%DB%8C-Phantom-Blade-Zero-%D8%A8%D8%B1%D8%A7%DB%8C-PS5-300x300.avif", "price": 870000, "category": "بازی"}, {"title": "خرید اکانت قانونی Call of Duty: Modern Warfare 4 برای PS5", "image": "https://halagame.ir/wp-content/uploads/2026/10/Call-of-Duty-Modern-Warfare-4-300x300.avif", "price": null, "category": "اکانت و خدمات"}, {"title": "خرید بازی CONTROL Resonant برای PS5", "image": "https://halagame.ir/wp-content/uploads/2026/09/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B2%DB%8C-CONTROL-Resonant-%D8%A8%D8%B1%D8%A7%DB%8C-PS5-300x300.avif", "price": 845000, "category": "بازی"}, {"title": "خرید بازی SILENT HILL: Townfall برای PS5", "image": "https://halagame.ir/wp-content/uploads/2026/09/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B2%DB%8C-SILENT-HILL-Townfall-%D8%A8%D8%B1%D8%A7%DB%8C-PS5-300x300.avif", "price": 730000, "category": "بازی"}, {"title": "خرید بازی Onimusha Way of the Sword برای PS5", "image": "https://halagame.ir/wp-content/uploads/2026/08/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B2%DB%8C-Onimusha-Way-of-the-Sword-300x300.avif", "price": 840000, "category": "بازی"}, {"title": "دوره جامع نصب اکانت بازی های قانونی و هکی PS4 و PS5", "image": "https://halagame.ir/wp-content/uploads/2026/07/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D9%86%D8%B5%D8%A8-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%87%D8%A7%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-300x300.webp", "price": 2585000, "category": "اکانت و خدمات"}, {"title": "فروش اکانت بازیهای قانونی پلی استیشن", "image": "https://halagame.ir/wp-content/uploads/2024/04/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D9%86%D8%B5%D8%A8-%D8%A8%D8%A7%D8%B2%DB%8C%D9%87%D8%A7%DB%8C-PS5-300x300.jpg", "price": 4444000, "category": "اکانت و خدمات"}, {"title": "ریکاوری اکانت های ریجن آمریکا از طریق پشتیبانی پلی استیشن", "image": "https://halagame.ir/wp-content/uploads/2024/05/%D8%B1%DB%8C%DA%A9%D8%A7%D9%88%D8%B1%DB%8C-%D8%A7%DA%A9%D8%A7%D9%86%D8%AA%D9%87%D8%A7-%D8%A7%D8%B2-%D8%B7%D8%B1%DB%8C%D9%82-%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C-%D9%BE%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%DB%8C%D8%B4%D9%86-300x300.jpg", "price": 1094000, "category": "اکانت و خدمات"}];
+const grid = document.getElementById('productGrid');
+function render(filter='همه'){
+  grid.innerHTML='';
+  products.filter(p=>filter==='همه'||p.category===filter).forEach(p=>{
+    const card=document.createElement('article');card.className='product';
+    const photo=document.createElement('div');photo.className='photo';
+    if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';img.onerror=()=>{photo.innerHTML='<div class="fallback">🎮</div>'};photo.appendChild(img)}
+    else photo.innerHTML='<div class="fallback">🎮</div>';
+    const info=document.createElement('div');info.className='info';
+    const cat=document.createElement('span');cat.className='category';cat.textContent=p.category;
+    const title=document.createElement('h3');title.textContent=p.title;
+    info.append(cat,title);
+    if(p.price!==null){const price=document.createElement('div');price.className='price';price.textContent=p.price.toLocaleString('en-US')+' تومان';info.appendChild(price)}
+    else{const no=document.createElement('div');no.className='unavailable';no.textContent='ناموجود';info.appendChild(no)}
+    const link=document.createElement('a');link.className='order';link.href='https://eitaa.com/joinchat/2921138013C3bd4756fd4';link.target='_blank';link.rel='noopener';link.textContent='استعلام و سفارش در ایتا';info.appendChild(link);
+    card.append(photo,info);grid.appendChild(card);
+  });
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter)}));
+document.getElementById("cardNumber").textContent = CARD_NUMBER;
+render();
+</script>
+</body></html>
